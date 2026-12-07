@@ -171,6 +171,7 @@ namespace Bybit.Net.Clients.V5
             // Get data
             var result = await _api.Trading.GetOrderHistoryAsync(Category.Spot,
                 request.Symbol!.GetSymbol(FormatSymbol),
+                status: [OrderStatus.New, OrderStatus.PartiallyFilled, OrderStatus.PartiallyFilledCanceled, OrderStatus.Filled, OrderStatus.Cancelled],
                 startTime: pageParams.StartTime,
                 endTime: pageParams.EndTime,
                 limit: limit,

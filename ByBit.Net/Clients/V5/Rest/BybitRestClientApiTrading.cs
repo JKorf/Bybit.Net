@@ -500,7 +500,7 @@ namespace Bybit.Net.Clients.V5
             string? baseAsset = null,
             string? orderId = null,
             string? clientOrderId = null,
-            OrderStatus? status = null,
+            IEnumerable<OrderStatus>? status = null,
             OrderFilter? orderFilter = null,
             DateTime? startTime = null,
             DateTime? endTime = null,
@@ -518,7 +518,8 @@ namespace Bybit.Net.Clients.V5
             parameters.Add("orderId", orderId);
             parameters.Add("orderLinkId", clientOrderId);
             parameters.Add("orderFilter", EnumConverter.GetString(orderFilter));
-            parameters.Add("orderStatus", EnumConverter.GetString(status));
+            //parameters.AddCommaSeparated("orderStatus", status);
+            parameters.Add("orderStatus", "Test");
             parameters.Add("startTime", DateTimeConverter.ConvertToMilliseconds(startTime));
             parameters.Add("endTime", DateTimeConverter.ConvertToMilliseconds(endTime));
             parameters.Add("limit", limit);

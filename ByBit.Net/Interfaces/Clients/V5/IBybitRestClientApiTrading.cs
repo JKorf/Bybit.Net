@@ -193,7 +193,19 @@ namespace Bybit.Net.Interfaces.Clients.V5
         /// <param name="cursor">["<c>cursor</c>"] Pagination cursor</param>
         /// <param name="ct">Cancellation token</param>
         /// <returns></returns>
-        Task<HttpResult<BybitResponse<BybitOrder>>> GetOrderHistoryAsync(Category category, string? symbol = null, string? baseAsset = null, string? orderId = null, string? clientOrderId = null, OrderStatus? status = null, OrderFilter? orderFilter = null, DateTime? startTime = null, DateTime? endTime = null, int? limit = null, string? cursor = null, CancellationToken ct = default);
+        Task<HttpResult<BybitResponse<BybitOrder>>> GetOrderHistoryAsync(
+            Category category,
+            string? symbol = null,
+            string? baseAsset = null, 
+            string? orderId = null,
+            string? clientOrderId = null,
+            IEnumerable<OrderStatus>? status = null,
+            OrderFilter? orderFilter = null,
+            DateTime? startTime = null,
+            DateTime? endTime = null,
+            int? limit = null,
+            string? cursor = null, 
+            CancellationToken ct = default);
 
         /// <summary>
         /// Get positions
