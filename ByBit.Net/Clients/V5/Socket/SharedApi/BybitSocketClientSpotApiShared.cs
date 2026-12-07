@@ -38,7 +38,8 @@ namespace Bybit.Net.Clients.V5
                 SubscribeTickerOptions,
                 SubscribeTradeOptions,
                 SubscribeBookTickerOptions,
-                SubscribeKlineOptions
+                SubscribeKlineOptions,
+                SubscribeIncrementalOrderBookOptions
                 );
         }
 

@@ -22,6 +22,7 @@ namespace Bybit.Net.Interfaces.Clients.V5
         ISubscribeTickerSocket,
         ISubscribeTradesSocket,
         ISubscribeBookTickerSocket,
-        ISubscribeKlinesSocket
+        ISubscribeKlinesSocket,
+        ISubscribeIncrementalOrderBookSocket
     { }
 }

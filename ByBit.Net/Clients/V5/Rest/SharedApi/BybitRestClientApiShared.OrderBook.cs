@@ -22,7 +22,7 @@ namespace Bybit.Net.Clients.V5
         async Task<IExchangeCallResult<SharedOrderBook>> IGetOrderBook.GetOrderBookAsync(GetOrderBookRequest request, CancellationToken ct)
             => await GetOrderBookAsync(request, ct).ConfigureAwait(false);
 
-        public GetOrderBookOptions GetOrderBookOptions { get; } = new GetOrderBookOptions(_exchangeName, 1, 500, false);
+        public GetOrderBookOptions GetOrderBookOptions { get; } = new GetOrderBookOptions(_exchangeName, true, 1, 1000, false);
         public async Task<HttpResult<SharedOrderBook>> GetOrderBookAsync(GetOrderBookRequest request, CancellationToken ct)
         {
             var validationError = GetOrderBookOptions.ValidateRequest(request, this);
@@ -30,11 +30,22 @@ namespace Bybit.Net.Clients.V5
                 return HttpResult.Fail<SharedOrderBook>(Exchange, validationError);
 
             var category = request.Symbol!.TradingMode == TradingMode.Spot ? Category.Spot : (request.Symbol!.TradingMode == TradingMode.PerpetualLinear || request.Symbol!.TradingMode == TradingMode.DeliveryLinear) ? Category.Linear : Category.Inverse;
-            var result = await _api.ExchangeData.GetOrderbookAsync(
-                category,
-                request.Symbol!.GetSymbol(FormatSymbol),
-                limit: request.Limit ?? 20,
-                ct: ct).ConfigureAwait(false);
+            HttpResult<BybitOrderbook> result;
+            if (request.Limit == null)
+            {
+                result = await _api.ExchangeData.GetFullOrderbookAsync(
+                    category,
+                    request.Symbol!.GetSymbol(FormatSymbol),
+                    ct: ct).ConfigureAwait(false);
+            }
+            else {
+                result = await _api.ExchangeData.GetOrderbookAsync(
+                    category,
+                    request.Symbol!.GetSymbol(FormatSymbol),
+                    limit: request.Limit.Value,
+                    ct: ct).ConfigureAwait(false);
+            }
+
             if (!result.Success)
                 return HttpResult.Fail<SharedOrderBook>(result);
 
