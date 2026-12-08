@@ -241,6 +241,15 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 7.10.0 - 08 Dec 2026
+    * Updated CryptoExchange.Net to v13.6.0
+    * Added support for requesting full order book to Shared API GetOrderBookAsync
+    * Added SubscribeToOrderbookDeltaUpdatesAsync support for futures APIs
+    * Added Shared API SubscribeToIncrementalOrderBookUpdatesAsync implementations
+    * Added BybitClientOrderBookFactory and IClientOrderBookFactory DI service
+    * Updated GetOrderHistoryAsync status parameter to IEnumerable
+    * Updated Shared API order history request to specify the order statuses
+
 * Version 7.9.0 - 27 Nov 2026
     * Updated CryptoExchange.Net to v13.4.0
     * Updated BybitUserTrade MarketUnit to nullable
