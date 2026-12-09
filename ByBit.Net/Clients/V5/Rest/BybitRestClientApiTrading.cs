@@ -518,8 +518,7 @@ namespace Bybit.Net.Clients.V5
             parameters.Add("orderId", orderId);
             parameters.Add("orderLinkId", clientOrderId);
             parameters.Add("orderFilter", EnumConverter.GetString(orderFilter));
-            //parameters.AddCommaSeparated("orderStatus", status);
-            parameters.Add("orderStatus", "Test");
+            parameters.AddCommaSeparated("orderStatus", status);
             parameters.Add("startTime", DateTimeConverter.ConvertToMilliseconds(startTime));
             parameters.Add("endTime", DateTimeConverter.ConvertToMilliseconds(endTime));
             parameters.Add("limit", limit);

@@ -193,23 +193,33 @@ namespace Bybit.Net.Clients.V5
         async Task<IExchangeCallResult<SharedFuturesOrder[]>> IGetClosedFuturesOrders.GetClosedFuturesOrdersAsync(GetClosedOrdersRequest request, PageRequest? pageRequest, CancellationToken ct)
             => await GetClosedFuturesOrdersAsync(request, pageRequest, ct).ConfigureAwait(false);
 
-        public GetFuturesClosedOrdersOptions GetClosedFuturesOrdersOptions { get; } = new GetFuturesClosedOrdersOptions(_exchangeName, false, true, true, 50);
+        public GetFuturesClosedOrdersOptions GetClosedFuturesOrdersOptions { get; } = new GetFuturesClosedOrdersOptions(_exchangeName, false, true, true, 50)
+        {
+            ExchangeParameterRules = [
+                ExchangeParameterRule.Optional("IncludeCancelled", "Whether or not to include cancelled orders. If true only the last 24h are available", true)
+            ]
+        };
         public async Task<HttpResult<SharedFuturesOrder[]>> GetClosedFuturesOrdersAsync(GetClosedOrdersRequest request, PageRequest? pageRequest, CancellationToken ct)
         {
             var validationError = GetClosedFuturesOrdersOptions.ValidateRequest(request, this);
             if (validationError != null)
                 return HttpResult.Fail<SharedFuturesOrder[]>(Exchange, validationError);
 
+            var includeCancelled = request.GetParamValue<bool>(Exchange, "IncludeCancelled");
             var direction = DataDirection.Descending;
             var limit = request.Limit ?? 50;
-            var pageParams = Pagination.GetPaginationParameters(direction, limit, request.StartTime, request.EndTime ?? DateTime.UtcNow, pageRequest, true, TimeSpan.FromDays(7));
+            var pageParams = Pagination.GetPaginationParameters(direction, limit, request.StartTime, request.EndTime ?? DateTime.UtcNow, pageRequest, true, includeCancelled ? TimeSpan.FromDays(1) : TimeSpan.FromDays(7));
 
             // Get data
+            OrderStatus[]? statusFilter = 
+                includeCancelled 
+                    ? [OrderStatus.New, OrderStatus.PartiallyFilled, OrderStatus.Filled, OrderStatus.Cancelled] 
+                    : null;
             var category = (request.Symbol!.TradingMode == TradingMode.PerpetualLinear || request.Symbol!.TradingMode == TradingMode.DeliveryLinear) ? Category.Linear : Category.Inverse;
             var result = await _api.Trading.GetOrderHistoryAsync(
                 category,
                 request.Symbol!.GetSymbol(FormatSymbol),
-                status: [OrderStatus.New, OrderStatus.PartiallyFilled, OrderStatus.Filled, OrderStatus.Cancelled],
+                status: statusFilter,
                 startTime: pageParams.StartTime,
                 endTime: pageParams.EndTime,
                 limit: limit,
@@ -225,7 +235,8 @@ namespace Bybit.Net.Clients.V5
                request.StartTime,
                request.EndTime ?? DateTime.UtcNow,
                pageParams,
-               TimeSpan.FromDays(7));
+               includeCancelled ? TimeSpan.FromHours(24) : TimeSpan.FromDays(7),
+               includeCancelled ? TimeSpan.FromHours(24) : null);
 
             return HttpResult.Ok(result, ExchangeHelpers.ApplyFilter(result.Data.List, x => x.CreateTime, request.StartTime, request.EndTime, direction)
                        .Select(x => 
