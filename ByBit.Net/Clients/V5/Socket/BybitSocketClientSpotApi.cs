@@ -27,12 +27,12 @@ namespace Bybit.Net.Clients.V5
     /// <inheritdoc cref="IBybitSocketClientSpotApi" />
     internal partial class BybitSocketClientSpotApi : BybitSocketClientBaseApi, IBybitSocketClientSpotApi
     {
-        private readonly BybitSocketClientSpotSharedApi _sharedApi;
+        private readonly Lazy<BybitSocketClientSpotSharedApi> _sharedApi;
 
         internal BybitSocketClientSpotApi(ILoggerFactory? loggerFactory, BybitSocketOptions options)
             : base(loggerFactory, options, "/v5/public/spot")
         {
-            _sharedApi = new BybitSocketClientSpotSharedApi(this);
+            _sharedApi = new(() => new BybitSocketClientSpotSharedApi(this));
 
             RegisterPeriodicQuery(
                 "Heartbeat",
@@ -55,8 +55,8 @@ namespace Bybit.Net.Clients.V5
         protected override BybitAuthenticationProvider CreateAuthenticationProvider(BybitCredentials credentials) 
             => new BybitAuthenticationProvider(credentials);
 
-        public IBybitSocketClientSpotApiShared SharedClient => _sharedApi;
-        public IBybitSocketClientSpotSharedApi SharedApi => _sharedApi;
+        public IBybitSocketClientSpotApiShared SharedClient => _sharedApi.Value;
+        public IBybitSocketClientSpotSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public Task<WebSocketResult<UpdateSubscription>> SubscribeToTickerUpdatesAsync(string symbol, Action<DataEvent<BybitSpotTickerUpdate>> handler, CancellationToken ct = default)

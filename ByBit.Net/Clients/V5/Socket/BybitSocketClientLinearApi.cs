@@ -26,12 +26,12 @@ namespace Bybit.Net.Clients.V5
     /// <inheritdoc cref="IBybitSocketClientLinearApi" />
     internal partial class BybitSocketClientLinearApi : BybitSocketClientBaseApi, IBybitSocketClientLinearApi
     {
-        private readonly BybitSocketClientLinearSharedApi _sharedApi;
+        private readonly Lazy<BybitSocketClientLinearSharedApi> _sharedApi;
 
         internal BybitSocketClientLinearApi(ILoggerFactory? loggerFactory, BybitSocketOptions options)
             : base(loggerFactory, options, "/v5/public/linear")
         {
-            _sharedApi = new BybitSocketClientLinearSharedApi(this);
+            _sharedApi = new(() => new BybitSocketClientLinearSharedApi(this));
 
             RegisterPeriodicQuery(
                 "Heartbeat",
@@ -48,8 +48,8 @@ namespace Bybit.Net.Clients.V5
                 });
         }
 
-        public IBybitSocketClientLinearApiShared SharedClient => _sharedApi;
-        public IBybitSocketClientLinearSharedApi SharedApi => _sharedApi;
+        public IBybitSocketClientLinearApiShared SharedClient => _sharedApi.Value;
+        public IBybitSocketClientLinearSharedApi SharedApi => _sharedApi.Value;
 
         public override ISocketMessageHandler CreateMessageConverter(WebSocketMessageType messageType) => new BybitSocketMessageHandler1();
 

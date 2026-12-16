@@ -26,13 +26,13 @@ namespace Bybit.Net.Clients.V5
     /// <inheritdoc cref="IBybitRestClientApi"/>
     internal partial class BybitRestClientApi : RestApiClient<BybitEnvironment, BybitAuthenticationProvider, BybitCredentials>, IBybitRestClientApi
     {
-        private readonly BybitRestClientSharedApi _sharedApi;
+        private readonly Lazy<BybitRestClientSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => BybitErrors.RestErrors;
 
         protected override IRestMessageHandler MessageHandler { get; } = new BybitRestMessageHandler(BybitErrors.RestErrors);
-        public IBybitRestClientApiShared SharedClient => _sharedApi;
-        public IBybitRestClientSharedApi SharedApi => _sharedApi;
+        public IBybitRestClientApiShared SharedClient => _sharedApi.Value;
+        public IBybitRestClientSharedApi SharedApi => _sharedApi.Value;
 
         /// <summary>
         /// Options
@@ -71,7 +71,7 @@ namespace Bybit.Net.Clients.V5
             CryptoLoan = new BybitRestClientApiCryptoLoan(this);
             Earn = new BybitRestClientApiEarn(this);
 
-            _sharedApi = new BybitRestClientSharedApi(this);
+            _sharedApi = new(() => new BybitRestClientSharedApi(this));
 
             RequestBodyFormat = RequestBodyFormat.Json;
             ParameterPositions[HttpMethod.Delete] = HttpMethodParameterPosition.InUri;

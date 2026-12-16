@@ -33,7 +33,7 @@ namespace Bybit.Net.Clients.V5
     /// <inheritdoc cref="IBybitSocketClientPrivateApi" />
     internal partial class BybitSocketClientPrivateApi : SocketApiClient<BybitEnvironment, BybitAuthenticationProvider, BybitCredentials>, IBybitSocketClientPrivateApi
     {
-        private readonly BybitSocketClientPrivateSharedApi _sharedApi;
+        private readonly Lazy<BybitSocketClientPrivateSharedApi> _sharedApi;
 
         protected override ErrorMapping ErrorMapping => BybitErrors.WebsocketErrors;
 
@@ -46,7 +46,7 @@ namespace Bybit.Net.Clients.V5
 
             _clientName = "BybitSocketClientApi";
 
-            _sharedApi = new BybitSocketClientPrivateSharedApi(this);
+            _sharedApi = new(() => new BybitSocketClientPrivateSharedApi(this));
 
             RegisterPeriodicQuery(
                 "Heartbeat",
@@ -88,8 +88,8 @@ namespace Bybit.Net.Clients.V5
         public override string FormatSymbol(string baseAsset, string quoteAsset, TradingMode tradingMode, DateTime? deliverTime = null)
             => BybitExchange.FormatSymbol(baseAsset, quoteAsset, tradingMode, deliverTime);
 
-        public IBybitSocketClientPrivateApiShared SharedClient => _sharedApi;
-        public IBybitSocketClientPrivateSharedApi SharedApi => _sharedApi;
+        public IBybitSocketClientPrivateApiShared SharedClient => _sharedApi.Value;
+        public IBybitSocketClientPrivateSharedApi SharedApi => _sharedApi.Value;
 
         /// <inheritdoc />
         public async Task<WebSocketResult<UpdateSubscription>> SubscribeToPositionUpdatesAsync(Action<DataEvent<BybitPositionUpdate[]>> handler, CancellationToken ct = default)
