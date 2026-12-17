@@ -129,5 +129,32 @@ namespace Bybit.Net.Objects.Models.V5
         /// </summary>
         [JsonPropertyName("maxPrice")]
         public decimal MaxPrice { get; set; }
+        /// <summary>
+        /// ["<c>tickSizeStep</c>"] Tick size step filter
+        /// </summary>
+        [JsonPropertyName("tickSizeStep")]
+        public BybitOptionPriceStepFilter? TickSizeStep { get; set; }
+    }
+
+    /// <summary>
+    /// Price filter info
+    /// </summary>
+    public record BybitOptionPriceStepFilter
+    {
+        /// <summary>
+        /// ["<c>tickSize</c>"] Tick size
+        /// </summary>
+        [JsonPropertyName("tickSize")]
+        public decimal? TickSize { get; set; }
+        /// <summary>
+        /// ["<c>min</c>"] Min
+        /// </summary>
+        [JsonPropertyName("min")]
+        public decimal? Min { get; set; }
+        /// <summary>
+        /// ["<c>max</c>"] Max
+        /// </summary>
+        [JsonPropertyName("max")]
+        public decimal? Max { get; set; }
     }
 }
