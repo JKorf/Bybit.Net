@@ -241,6 +241,11 @@ Make a one time donation in a crypto currency of your choice. If you prefer to d
 Alternatively, sponsor me on Github using [Github Sponsors](https://github.com/sponsors/JKorf). 
 
 ## Release notes
+* Version 7.11.0 - 17 Dec 2026
+    * Updated CryptoExchange.Net to v13.9.0
+    * Updated Shared API implementations to Lazy to reduce overhead when not used
+    * Added TickSizeStep to BybitOptionPriceFilter model
+
 * Version 7.10.1 - 09 Dec 2026
     * Added optional IncludeCancelled ExchangeParameter for Shared API GetClosedFuturesOrdersAsync
     * Fixed order status filtering GetOrderHistoryAsync endpoint
