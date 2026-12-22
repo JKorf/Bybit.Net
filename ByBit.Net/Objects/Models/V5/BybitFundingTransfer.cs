@@ -63,6 +63,11 @@ namespace Bybit.Net.Objects.Models.V5
         /// </summary>
         [JsonPropertyName("descriptionEn")]
         public string DescriptionEnglish { get; set; } = string.Empty;
+        /// <summary>
+        /// ["<c>currcCursor</c>"] Unique identifier of the funding account transaction.
+        /// </summary>
+        [JsonPropertyName("currcCursor")]
+        public string Id { get; set; } = string.Empty;
     }
 
 

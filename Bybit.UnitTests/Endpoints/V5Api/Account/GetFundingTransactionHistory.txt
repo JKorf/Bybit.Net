@@ -17,7 +17,8 @@ true
                 "showBusiType": "fundingAccountRecordEarn",
                 "showBusiTypeEn": "Earn",
                 "description": "fundingAccountRecordFlexSavingInterestDistribution",
-                "descriptionEn": "Easy Earn | Flexible Interest Distribution"
+                "descriptionEn": "Easy Earn | Flexible Interest Distribution",
+                "currcCursor": "NTg2MDQzMTI0OA=="
             }
         ]
     },
