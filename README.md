@@ -247,6 +247,10 @@ Bybit.Net is developed with care, and efforts are made to address issues as they
 Bybit.Net may include a default client reference on supported order requests. Bybit may use this reference to provide compensation that supports ongoing development and maintenance. The reference serves as attribution at no additional cost to you.
 
 ## Release notes
+* Version 7.12.0 - 23 Dec 2026
+    * Added Id to BybitFundingTransfer model
+    * Fixed GetOptionSymbolsAsync deserialization
+
 * Version 7.11.0 - 17 Dec 2026
     * Updated CryptoExchange.Net to v13.9.0
     * Updated Shared API implementations to Lazy to reduce overhead when not used
