@@ -133,7 +133,7 @@ namespace Bybit.Net.Objects.Models.V5
         /// ["<c>tickSizeStep</c>"] Tick size step filter
         /// </summary>
         [JsonPropertyName("tickSizeStep")]
-        public BybitOptionPriceStepFilter? TickSizeStep { get; set; }
+        public BybitOptionPriceStepFilter[]? TickSizeStep { get; set; }
     }
 
     /// <summary>
