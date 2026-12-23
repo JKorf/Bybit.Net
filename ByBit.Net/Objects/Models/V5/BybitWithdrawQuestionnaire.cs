@@ -72,11 +72,7 @@ namespace Bybit.Net.Objects.Models.V5
         [JsonPropertyName("companyName")]
         public string? CompanyName { get; set; }
 
-#pragma warning disable IL2026 // Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code
-#pragma warning disable IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
         internal virtual string Serialize() => JsonSerializer.Serialize(this, SerializerOptions.WithConverters(BybitExchange._serializerContext).GetTypeInfo(GetType()))!;
-#pragma warning restore IL3050 // Calling members annotated with 'RequiresDynamicCodeAttribute' may break functionality when AOT compiling.
-#pragma warning restore IL2026 // Members annotated with 'RequiresUnreferencedCodeAttribute' require dynamic access otherwise can break functionality when trimming application code
     }
 
     /// <summary>

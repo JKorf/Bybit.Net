@@ -30,9 +30,9 @@ namespace Bybit.Net.Objects.Models.V5
         [JsonPropertyName("submitTime")]
         public DateTime SubmitTime { get; set; }
         /// <summary>
-        /// ["<c>exchangeTxId</c>"] Status
+        /// ["<c>status</c>"] Status
         /// </summary>
-        [JsonPropertyName("exchangeTxId")]
+        [JsonPropertyName("status")]
         public SmallBalanceConvertStatus Status { get; set; }
         /// <summary>
         /// ["<c>msg</c>"] Message
